@@ -1,0 +1,55 @@
+APT/FIL AlphaGPT Paper Trading Status
+==========================================
+Updated UTC: 2026-06-23 03:41:00.030108+00:00
+Mode: rolling_window
+Paper window: 2026-05-24 03:45:00+00:00 -> 2026-06-23 03:15:00+00:00
+Forward state: 2026-06-23 03:09:19.248259+00:00 -> 2026-07-23 03:09:19.248259+00:00
+
+Performance
+  Equity: 10028.00
+  Return: 0.28%
+  Realized PnL: 28.00
+  Unrealized PnL: 0.00
+  Max drawdown: -1.78%
+  Sharpe: 0.143
+
+Trades
+  Closed trades: 22
+  Win rate: 63.64%
+  Profit factor: 1.082
+  Stop rate: 13.64%
+
+Monthly Gate
+  Enabled: True
+  Allowed months in window: 2
+  Blocked months in window: 0
+
+Current Position
+  Side: flat
+  Entry time: None
+  Entry z: None
+  Entry alpha: None
+  Quantity: {"APTUSDT": 0.0, "FILUSDT": 0.0}
+
+Latest Signal
+  Action: none
+  Reason: entry_gate_blocked
+  z: -2.3419
+  alpha: -4.2344
+
+Output Files
+  E:\quant program\APT_FIL_ALPHAGPT_GATED_PAPER_1MONTH_20260616_CLEAN\outputs\live_apt_fil_alphagpt_1month\STATUS.txt
+  E:\quant program\APT_FIL_ALPHAGPT_GATED_PAPER_1MONTH_20260616_CLEAN\outputs\live_apt_fil_alphagpt_1month\paper_summary.json
+  E:\quant program\APT_FIL_ALPHAGPT_GATED_PAPER_1MONTH_20260616_CLEAN\outputs\live_apt_fil_alphagpt_1month\paper_trades.csv
+  E:\quant program\APT_FIL_ALPHAGPT_GATED_PAPER_1MONTH_20260616_CLEAN\outputs\live_apt_fil_alphagpt_1month\paper_equity.csv
+  E:\quant program\APT_FIL_ALPHAGPT_GATED_PAPER_1MONTH_20260616_CLEAN\outputs\live_apt_fil_alphagpt_1month\monthly_gate.csv
+
+Last 8 Closed Trades
+  2026-06-11 15:00:00+00:00 | long_spread | 9.88 | exit_z | 25
+  2026-06-12 23:45:00+00:00 | short_spread | 11.62 | exit_z | 57
+  2026-06-15 17:45:00+00:00 | short_spread | 13.11 | exit_z | 3
+  2026-06-16 06:15:00+00:00 | long_spread | 11.34 | exit_z | 16
+  2026-06-16 20:45:00+00:00 | long_spread | -29.78 | stop_z | 1
+  2026-06-17 14:45:00+00:00 | long_spread | -13.16 | exit_z | 64
+  2026-06-17 19:30:00+00:00 | short_spread | 60.50 | exit_z | 14
+  2026-06-21 11:30:00+00:00 | short_spread | 3.90 | exit_z | 51

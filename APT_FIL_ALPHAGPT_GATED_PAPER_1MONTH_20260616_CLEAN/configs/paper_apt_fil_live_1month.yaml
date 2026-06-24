@@ -1,0 +1,73 @@
+run:
+  run_id: live_apt_fil_alphagpt_1month
+  output_dir: outputs
+
+data:
+  kline_dir: data/klines
+  interval: 15m
+  leg1: APTUSDT
+  leg2: FILUSDT
+
+features:
+  hedge_lookback: 192
+  z_lookback: 192
+  short_window: 20
+  long_window: 96
+  min_history: 240
+
+strategy:
+  initial_capital: 10000.0
+  gross_notional: 3000.0
+  entry_z: 2.0
+  exit_z: 0.3
+  stop_z: 3.5
+  max_holding_bars: 72
+
+costs:
+  taker_fee_bps: 4.0
+  slippage_bps: 2.0
+  slippage_stress_bps_per_leg: 0.0
+  bid_ask_spread_bps: 2.0
+
+fixed_strategy:
+  formula: NEG(f_abs_z)
+  threshold: -2.103126228204294
+
+paper:
+  start: AUTO_SET_BY_LIVE_RUNNER
+  download:
+    enabled: true
+    bootstrap_days: 365
+  monthly_gate:
+    enabled: true
+    validation_ratio: 0.25
+    min_train_bars: 8000
+    min_validation_bars: 1500
+    min_trades: 10
+    gate_quantiles: [0.50, 0.65, 0.80]
+    validation_gate:
+      enabled: true
+      min_return: -0.005
+      min_sharpe: -0.20
+      max_drawdown: 0.07
+      min_trades: 8
+    score:
+      return_weight: 1.0
+      sharpe_weight: 2.0
+      maxdd_weight: 0.45
+      stop_weight: 1.0
+      cost_weight: 0.20
+      min_return: 0.0
+      min_sharpe: 0.0
+      max_drawdown: 0.08
+
+live:
+  # rolling_window shows a live-updating 30-day paper/replay immediately.
+  # Change to forward to start a clean 30-day forward paper from first launch.
+  start_mode: rolling_window
+  window_days: 30
+  duration_days: 30
+  refresh_seconds: 900
+  interval_minutes: 15
+  forward_start_offset_bars: 2
+  status_trade_rows: 8
